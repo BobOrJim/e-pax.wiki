@@ -68,7 +68,7 @@
     * Implicit flow (not recommended anymore, not safe enough)
     * Hybrid flow (generally not recommended, to complicated and "only" used in banking) 
 
-## Future of is4
+## Future of is4:
     EOL is November 2022, is4 will be replaced with a commercial version called Dundee. 
     https://leastprivilege.com/2020/10/01/the-future-of-identityserver/
 
