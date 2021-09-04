@@ -69,24 +69,7 @@
     * Hybrid flow (generally not recommended, to complicated and "only" used in banking) 
 
 	
-Namn på projekt(mikrotjänster) i denna solution (alla .NET 5) och vilka Nugets respektive tjänst använder.
-	IDP (https://localhost:44327/):
-		IdentityServer4 3.0.2						OLD
-		IdentityServer4.AspNetIdentity 3.0.2		OLD
-		Microsoft.AspNetCore.Identity.EntityFrameworkCore 3.0.0
-		Microsoft.EntityFrameworkCore 3.0.0
-		Microsoft.EntityFrameworkCore.InMemory 3.0.0"
-	MVC (https://localhost:44345/):
-		microsoft.aspnetcore.authentication.openidconnect 5.0.9
-	API1 (https://localhost:44383/):
-		Microsoft.aspnetcore.Authentication.jwtBearer 5.0.9
-	API2 (https://localhost:44374/):
-		Microsoft.aspnetcore.Authentication.jwtBearer 5.0.9
-		IdentityModel 5.1.0 (extend httpClient)
-	API-Gateway:
-	Basic-WebShop:
-	Identity server 4 (is4) implementerar båda dessa protokoll. IS4 saknar dock användarhantering och till detta användas EF-Identity.
-	IdentityModel (extendar httpClient)
+
 
 IS4 future:
 	EOL på is4 är November 2022 och ersätts då av en kommersiel version av samma team med namen Dundee, jag har inte googlat efter uppskattad kostnad. https://leastprivilege.com/2020/10/01/the-future-of-identityserver/
@@ -96,8 +79,8 @@ Flow GrantTypes.ClientCredentials:
 Flow GrantTypes.Code:
 	Detaljer här
 
-Postman filer:
-	Här
+Postman files:
+
 
 Standard endpoint IDP:
 	Varje IDP har en enxpoint med ett .well-known/openid-configuration, detta dokkument innehålelr info som clienter behöver för att veta hur de skall arbeta ihop med IDP. https://localhost:5001/.well-known/openid-configuration
