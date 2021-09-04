@@ -10,10 +10,8 @@
       - microsoft.aspnetcore.authentication.openidconnect 5.0.9
     * API1 (https://localhost:44383/):
       - Microsoft.aspnetcore.Authentication.jwtBearer 5.0.9
-	API2 (https://localhost:44374/):
-		Microsoft.aspnetcore.Authentication.jwtBearer 5.0.9
-		IdentityModel 5.1.0 (extend httpClient)
-	API-Gateway:
-	Basic-WebShop:
-	Identity server 4 (is4) implementerar båda dessa protokoll. IS4 saknar dock användarhantering och till detta användas EF-Identity.
-	IdentityModel (extendar httpClient)
+    * API2 (https://localhost:44374/):
+      - Microsoft.aspnetcore.Authentication.jwtBearer 5.0.9
+      - IdentityModel 5.1.0 (extend httpClient)
+    * API-Gateway:
+    * WebShop (to be split...)
