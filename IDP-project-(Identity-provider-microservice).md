@@ -3,12 +3,14 @@
     learning stuff and having fun.
 
 ## Purpose:
-    A) Extract login functionality to a separate program, instead of every program having their own system. I.E SSO (single sign on).
+    A) Extract login functionality to a separate program, instead of every program having their own system. I.E 
+    SSO (single sign on).
     B) All other benefits related to microservice architecture.
 
 ## Links/references:
     
-    The general recommendation is to avoid "home-made" solutions related to Auth. Ive tried to follow best-practice using the sources below
+    The general recommendation is to avoid "home-made" solutions related to Auth. Ive tried to follow best-practice
+    using the sources below
 
     Raw Coding:
     01: https://www.youtube.com/watch?v=Fhfvbl_KbWo&list=PLOeFnOV9YBa7dnrjpOG6lMpcyd7Wn7E8V
