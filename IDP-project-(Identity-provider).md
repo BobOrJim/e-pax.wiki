@@ -76,29 +76,19 @@
     ToDo
 
 ## Mixed info:
-     * Every IDP has a standardized endpoint with a .well-known/openid-configuration document. This endpoint have information
-    for each client on how to work with the IDP. https://localhost:5001/.well-known/openid-configuration
+     * Every IDP has a standardized endpoint with a .well-known/openid-configuration document. This endpoint have 
+    information for each client on how to work with the IDP. https://localhost:5001/.well-known/openid-configuration
     * PKCE, additional secret used between the Client and the IPD, when the tokens are sent in the back-channel.
     * The secret code, sent from the IDP to the browser, should be sent in the body and the the URL
       (browseroptions.ResponseMode ="form_post")
 
 
+## Code flow (GrantTypes.Code, aka Human to machine)
+    * https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps
+    * Variant 1: The IDP send the User/Browser a cookie with a token in it. (least safe)
+    * Variant 2: The IDP send the User/Browser a code in the url, to use against the client.
+    * Variant 3: The IDP send the User/Browser a code in the Body, to use against the client. (most safe)
 
-Flow/Redirects med GrantTypes.Code (aka Human to machine)
-    https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps
-    A) User startar browser och försöker accessa en endpoint i mvc_client som är dekorerad med [Authorize] och user sakar access token.
-    B) User redirectas till idp, vilket är konfat i mcv_client i startup.cs.
-    C) User redirectas av idp till Login (Get) endpoint i idp (konfat i idp startup.cs) Users browser skickas en login form till sin browser.
-    D) När user klickar på submit kommer user till Login (Post) endpoint i idp, Core Identity används för inloggning.
-    E) Vid lyckad inloggning finns tre alternativ baserat på vilka säkerhetsoptions som är valda.
-    F1) Lägst säkerhet, user tilldelast en accesstoken som en cookie.
-    F2) Mellan säkerhet, user tilldelas en kod som ligger i URL. Och Accesstoken skickas över backChannel från idp till mcvClient "backend" (options.ResponseType = "code";) AKA PKCE
-	F3) Högst säkerhet, user tilldelas en kod, som ligger i body. Och Accesstoken skickas över backChannel från idp till mcvClient "backend" (options.ResponseType = "code"; + options.ResponseMode = "form_post";)
-	G) User redirectas till mvcClient och secret endpoint där vi startade, om F2 eller F3 ovan användes byts kod mot access token i cookie form. Accesstoken används för att komma åt resurs.
+
 	
 
-
-Redirects med GrantTypes.ClientCredentials (aka machine to machine)
-Flow/Redirects med GrantTypes.Code (aka Human to machine) MED SPA
-
-IdToken används internt, som bevis att vi har autentiserat oss, den avnädns inte i praktike av oss.
