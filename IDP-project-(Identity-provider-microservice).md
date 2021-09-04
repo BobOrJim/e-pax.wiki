@@ -49,8 +49,8 @@
 	
 ## Primary nuggets:
 
-    identityServer4: Manages Clients, flows and tokens
-    Core Identity: Manage users, and user claims
+    * identityServer4: Manages Clients, flows and tokens
+    * Core Identity: Manage users, and user claims
 	
 ## Actors/Entities:
     * IDP (identityProvider). Manages Clients, flows, tokens, users and user claims.
@@ -59,16 +59,15 @@
     * User (Human/browser requesting access to a resource), token is stored as a cookie.
 
 ## Standards:
-	OAuth2.0 is a protocol (agreement between two entities on how to communicate) for Auth.
-	OpenID-connect extends this protocol.
+    * OAuth2.0 is a protocol (agreement between two entities on how to communicate) for Auth.
+    * OpenID-connect extends this protocol.
 
-Flows/Grants:
-	Det finns flera olika flows, äldre flows är ej använda, hybridFlow (primärt banktjänster) är ej använt. Praxis är att använda något av nedan.
-	1: GrantTypes.ClientCredentials = Client (dvs machine to machine)
-	2: GrantTypes.Code = User (dvs human to machine) (OBS: Med RequirePkce = true)
-	3: [kanske kommer något om token-reflesh här]
-	4: 
-	4: Implicit och Hybrid flow utgår, endast "Client Credentials" flow (M2M) "Authorization Code" (H2M)
+## Flows/Grants:
+    * Client Credentials flow (GrantTypes.ClientCredentials) (machine to machine)
+    * Code flow (GrantTypes.Code) (human to machine) (**RequirePkce = true**)
+    * Implicit flow (not recommended anymore, not safe enough)
+    * Hybrid flow (generally not recommended, to complicated and "only" used in banking) 
+
 	
 Namn på projekt(mikrotjänster) i denna solution (alla .NET 5) och vilka Nugets respektive tjänst använder.
 	IDP (https://localhost:44327/):
