@@ -44,24 +44,23 @@
     actions (aka flows/grants) are used while contacting an identityProvider. Assuming the Auth process is successful 
     the User/Client will end up with an jwt-token, and optionally an Identity-token and refresh token.
 
-    To distribute jwt-tokens can be accomplished without an identityProvider (with OAuth2.0 and OpenID Connect), however 
-    this will result in a weak flow/grant, and no refresh token functionality.
+    To distribute jwt-tokens can be accomplished without an identityProvider (with OAuth2.0 and OpenID Connect), 
+    however this will result in a weak flow/grant, and no refresh token functionality.
 	
-## Primary nuggets
+## Primary nuggets:
 
     identityServer4: Manages Clients, flows and tokens
     Core Identity: Manage users, and user claims
 	
-	
-Aktörer/Mikrotjänst typer:
-	IDP (identityProvider). Hanterar användare, flöden och tokens
-	Resurs (vanligen api som behöver skyddas)
-	Client (Program som önskar access till resurs). Kan vara backend i MVC, men en api resurs kan vara både resurs och client.
-	User, ibland kallas även denna Client (Program med mäniska bakom som önskar access till resurs). Syftar på webläsare. Här lagras accesstoken i cookie. Client som saknar user lagrar inte token i cookie
+## Actors/Entities:
+    IDP (identityProvider). Manages Clients, flows, tokens, users and user claims.
+    Resource (usually an api)
+    Client (Program requesting access to a resource), can be backend in MVC, and an api can be both client and resource
+    User (Human/browser requesting access to a resource), token is stored as a cookie.
 
-Standarder:
-	OAuth2.0 är ett protokoll (överenskommelse mellan två parter hur kommunikation skall gå till) för Authorization. 
-	OpenID-connect utökar detta protokoll. 
+## Standards:
+	OAuth2.0 is a protocol (agreement between two entities on how to communicate) for Auth.
+	OpenID-connect extends this protocol.
 
 Flows/Grants:
 	Det finns flera olika flows, äldre flows är ej använda, hybridFlow (primärt banktjänster) är ej använt. Praxis är att använda något av nedan.
