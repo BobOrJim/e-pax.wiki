@@ -75,17 +75,13 @@
 ## Postman files:
     ToDo
 
+## Mixed info:
+     * Every IDP has a standardized endpoint with a .well-known/openid-configuration document. This endpoint have information
+    for each client on how to work with the IDP. https://localhost:5001/.well-known/openid-configuration
+    * PKCE, additional secret used between the Client and the IPD, when the tokens are sent in the back-channel.
+    * The secret code, sent from the IDP to the browser, should be sent in the body and the the URL
+      (browseroptions.ResponseMode ="form_post")
 
-
-
-Standard endpoint IDP:
-	Varje IDP har en enxpoint med ett .well-known/openid-configuration, detta dokkument innehålelr info som clienter behöver för att veta hur de skall arbeta ihop med IDP. https://localhost:5001/.well-known/openid-configuration
-
-Blandat:
-	Endast browser besöker is endpoint, och browser är inte safe. Därför, när en browser är inblandat används ett annat flöde, i detta fall Authorization code. När detta flöde används skickas accesstokens till client, och en kod till Browser. Browser får sedan använda kod för att hämta ut tokens från client. Detta löser ett problem men skapar ett nytt. Om någon får tag på koden som skickas till browser kan denna svarthatt använda denna kod. Lösning på detta är pkce, vilket innebär att när client hämtar ut tokes från is endpoint, apliceras en hemlighet.
-
-	artifacts (secret code to exchange with client who use pkce) i redirect från is4, skall skikcas som post istället för i url.
-	lösning. options.ResponseMode ="form_post"; i client koden. ty en body är skyddad med tls, det är nte en query string.
 
 
 Flow/Redirects med GrantTypes.Code (aka Human to machine)
