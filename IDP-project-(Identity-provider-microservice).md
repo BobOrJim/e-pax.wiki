@@ -53,10 +53,10 @@
     Core Identity: Manage users, and user claims
 	
 ## Actors/Entities:
-    IDP (identityProvider). Manages Clients, flows, tokens, users and user claims.
-    Resource (usually an api)
-    Client (Program requesting access to a resource), can be backend in MVC, and an api can be both client and resource
-    User (Human/browser requesting access to a resource), token is stored as a cookie.
+    * IDP (identityProvider). Manages Clients, flows, tokens, users and user claims.
+    * Resource (usually an api)
+    * Client (Program requesting access to a resource), can be backend in MVC, and an api can be both client and resource
+    * User (Human/browser requesting access to a resource), token is stored as a cookie.
 
 ## Standards:
 	OAuth2.0 is a protocol (agreement between two entities on how to communicate) for Auth.
