@@ -44,12 +44,14 @@
     actions (aka flows/grants) are used while contacting an identityProvider. Assuming the Auth process is successful 
     the User/Client will end up with an jwt-token, and optionally an Identity-token and refresh token.
 
+    To distribute jwt-tokens can be accomplished without an identityProvider (with OAuth2.0 and OpenID Connect), however 
+    this will result in a weak flow/grant, and no refresh token functionality.
+	
+## Primary nuggets
 
-is En identityProvider microtjänst kontaktas. En sekvens av händelser (aka flows/grants) lämnar ut en jwt token. User/Client använder sedan token för att accessa resurser.
+    identityServer4: Manages Clients, flows and tokens
+    Core Identity: Manage users, and user claims
 	
-	Detta går att lösa utan identityServer4, och med endast Core Identity och JWtBearer nuget, denna lösning saknar då bla refresh-token och att ett icke rekommenderat flöde används.
-	
-	Två olika men integrerade system används. Dels används is4, för att tilldela program access att ansluta till andra program mha scopes. Finmaskigare access skapas sedan baserat på users/identity mha Core identity.
 	
 Aktörer/Mikrotjänst typer:
 	IDP (identityProvider). Hanterar användare, flöden och tokens
