@@ -68,18 +68,14 @@
     * Implicit flow (not recommended anymore, not safe enough)
     * Hybrid flow (generally not recommended, to complicated and "only" used in banking) 
 
-	
+## Future of is4
+    EOL is November 2022, is4 will be replaced with a commercial version called Dundee. 
+    https://leastprivilege.com/2020/10/01/the-future-of-identityserver/
+
+## Postman files:
+    ToDo
 
 
-IS4 future:
-	EOL på is4 är November 2022 och ersätts då av en kommersiel version av samma team med namen Dundee, jag har inte googlat efter uppskattad kostnad. https://leastprivilege.com/2020/10/01/the-future-of-identityserver/
-
-Flow GrantTypes.ClientCredentials:
-	Detaljer här
-Flow GrantTypes.Code:
-	Detaljer här
-
-Postman files:
 
 
 Standard endpoint IDP:
@@ -91,24 +87,19 @@ Blandat:
 	artifacts (secret code to exchange with client who use pkce) i redirect från is4, skall skikcas som post istället för i url.
 	lösning. options.ResponseMode ="form_post"; i client koden. ty en body är skyddad med tls, det är nte en query string.
 
-Upgrades:
-	De Flesta nugets är latest version, så ca 2år skillnad.
-	De nuggets som är gamla, är markerade som gamla ovan.
-		
-	.NET5
-	backdoor grejen, där jag inte sparar redirect i URL
 
 Flow/Redirects med GrantTypes.Code (aka Human to machine)
-	A) User startar browser och försöker accessa en endpoint i mvc_client som är dekorerad med [Authorize] och user sakar access token.
-	B) User redirectas till idp, vilket är konfat i mcv_client i startup.cs.
-	C) User redirectas av idp till Login (Get) endpoint i idp (konfat i idp startup.cs) Users browser skickas en login form till sin browser.
-	D) När user klickar på submit kommer user till Login (Post) endpoint i idp, Core Identity används för inloggning.
-	E) Vid lyckad inloggning finns tre alternativ baserat på vilka säkerhetsoptions som är valda.
-	F1) Lägst säkerhet, user tilldelast en accesstoken som en cookie.
-	F2) Mellan säkerhet, user tilldelas en kod som ligger i URL. Och Accesstoken skickas över backChannel från idp till mcvClient "backend" (options.ResponseType = "code";) AKA PKCE
+    https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps
+    A) User startar browser och försöker accessa en endpoint i mvc_client som är dekorerad med [Authorize] och user sakar access token.
+    B) User redirectas till idp, vilket är konfat i mcv_client i startup.cs.
+    C) User redirectas av idp till Login (Get) endpoint i idp (konfat i idp startup.cs) Users browser skickas en login form till sin browser.
+    D) När user klickar på submit kommer user till Login (Post) endpoint i idp, Core Identity används för inloggning.
+    E) Vid lyckad inloggning finns tre alternativ baserat på vilka säkerhetsoptions som är valda.
+    F1) Lägst säkerhet, user tilldelast en accesstoken som en cookie.
+    F2) Mellan säkerhet, user tilldelas en kod som ligger i URL. Och Accesstoken skickas över backChannel från idp till mcvClient "backend" (options.ResponseType = "code";) AKA PKCE
 	F3) Högst säkerhet, user tilldelas en kod, som ligger i body. Och Accesstoken skickas över backChannel från idp till mcvClient "backend" (options.ResponseType = "code"; + options.ResponseMode = "form_post";)
 	G) User redirectas till mvcClient och secret endpoint där vi startade, om F2 eller F3 ovan användes byts kod mot access token i cookie form. Accesstoken används för att komma åt resurs.
-	https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps
+	
 
 
 Redirects med GrantTypes.ClientCredentials (aka machine to machine)
