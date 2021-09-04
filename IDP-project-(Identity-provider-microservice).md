@@ -1,5 +1,6 @@
 ## Meta-purpose:
-    Learn stuff n have fun :). This probably goes without saying, this wiki is not a doctoral dissertation, its me learning stuff and having fun.
+    Learn stuff n have fun :). This probably goes without saying, this wiki is not a doctoral dissertation, its me 
+    learning stuff and having fun.
 
 ## Purpose:
     A) Extract login functionality to a separate program, instead of every program having their own system. I.E SSO (single sign on).
