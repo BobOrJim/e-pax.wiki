@@ -76,7 +76,9 @@
     ToDo
 
 ## Mixed info:
-     * Every IDP has a standardized endpoint with a .well-known/openid-configuration document. This endpoint have 
+    * In Core-Identity i can choose Claims and/or Roles, because is4+secretEndpoints can work with both Claims AND
+    Roles. Due to personal preference i choose to use only Roles from now on.
+    * Every IDP has a standardized endpoint with a .well-known/openid-configuration document. This endpoint have 
     information for each client on how to work with the IDP. https://localhost:5001/.well-known/openid-configuration
     * PKCE, additional secret used between the Client and the IPD, when the tokens are sent in the back-channel.
     * The secret code, sent from the IDP to the browser, should be sent in the body and the the URL
