@@ -33,7 +33,8 @@
     10: https://github.com/RolandGuijt/ConfArch.Web	
 
     Official docs:
-    11: https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps
+    11: https://docs.identityserver.io/en/latest/index.html
+    12: https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps
 
     Regarding theory 09 is recommended, and regarding code 02.
 
