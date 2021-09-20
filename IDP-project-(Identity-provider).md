@@ -84,7 +84,8 @@
     * PKCE, additional secret used between the Client and the IPD, when the tokens are sent in the back-channel.
     * The secret code, sent from the IDP to the browser, should be sent in the body and the the URL
       (browseroptions.ResponseMode ="form_post")
-
+    * If the browser due to some settings dont remove old session cookies, its possible to get a 404 UnAuth when 
+      trying to access a protected resource, instead of being rerouted to the loginpage.
 
 ## Code flow (GrantTypes.Code, aka Human to machine)
     * https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps
