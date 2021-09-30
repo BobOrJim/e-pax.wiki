@@ -86,6 +86,7 @@
       (browseroptions.ResponseMode ="form_post")
     * If the browser due to some settings dont remove old session cookies, its possible to get a 404 UnAuth when 
       trying to access a protected resource, instead of being rerouted to the loginpage.
+    * All time is utc, trying to compensate will probably cause more problems then it solves.
 
 ## Code flow (GrantTypes.Code, aka Human to machine)
     * https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps
